@@ -5,7 +5,10 @@
 # SPDX-License-Identifier: (MIT)
 ##############################################################################
 
-set(umpire_resource_depends umpire_util camp ${UMPIRE_FMT_TARGET})
+# umpire_tpl_json is listed directly: BLT resolves transitive dependencies through
+# cache variables, and umpire_event (which needs it) is added after this directory,
+# so the first configure would miss it and the second one would change the flags.
+set(umpire_resource_depends umpire_util camp umpire_tpl_json ${UMPIRE_FMT_TARGET})
 
 set (umpire_resource_headers
   DefaultMemoryResource.hpp

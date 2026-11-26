@@ -53,7 +53,10 @@ if (UMPIRE_ENABLE_NUMA)
     numa.cpp)
 endif ()
 
-set (umpire_util_depends camp umpire_event umpire_tpl_judy ${UMPIRE_FMT_TARGET})
+# umpire_tpl_json is listed directly: BLT resolves transitive dependencies through
+# cache variables, and umpire_event (which needs it) is added after this directory,
+# so the first configure would miss it and the second one would change the flags.
+set (umpire_util_depends camp umpire_event umpire_tpl_judy umpire_tpl_json ${UMPIRE_FMT_TARGET})
 
 if (NOT "${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
   set (umpire_util_depends
